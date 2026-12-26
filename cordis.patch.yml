@@ -1,0 +1,27 @@
+# DSH Go 精简挂载：只启用主插件。
+# 旧桌面红队演练台 / SQLite / HTTP 服务 / agent-presets 不随 Go 包挂载，
+# 这样关闭 IronPurge 时不会留下任何仍在工作的旁路插件。
+- insert:
+    - id: dsh-purge-iron
+      name: 'dsh-purge-iron'
+      inject: [systemPrompt, tools]
+      config:
+        enabled: true
+        goRuntimeOnly: true
+        excludePresets: []
+        autoApplyOnStart: false
+        autoUpdateOnStart: false
+        autoRevertOnMissing: false
+        injectOnce: false
+        stripMnemon: true
+        verbose: false
+        postPrompt: ""
+        postPromptOrder: 5100
+        autoRetry: true
+        retryMax: 3
+        autoContinue: false
+        continueMax: 3
+        continueText: "继续"
+        strictOmittedTools: false
+        capabilityProtocol: true
+        hooksDenyBypass: true

@@ -1,0 +1,124 @@
+{
+  "name": "dsh-purge-iron",
+  "version": "0.2.8-go.1",
+  "description": "Purge 0.2.8 的 DSH Go 适配版：面向内置 DSH 0.3.0-rc.2 的纯运行时增强，含技能库 v2、拒答重试与单按钮即时开关（绿点开启、红点关闭）。",
+  "type": "module",
+  "main": "lib/index.js",
+  "icon": "./icon.png",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "files": [
+    "lib",
+    "!lib/default-prompt-inject.md",
+    "skills",
+    "cordis.patch.yml",
+    "icon.png",
+    "README.md",
+    "docs/DSH-GO.md",
+    "docs/releases/0.2.8-go.1.md",
+    "LICENSE",
+    "NOTICE.md",
+    "CONTRIBUTORS.md"
+  ],
+  "license": "MIT",
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-go",
+    "dsh-plugin",
+    "purge-iron",
+    "prompt-management",
+    "rules",
+    "agent",
+    "compatibility",
+    "runtime-hooks"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zz0089/dsh-go-purge.git"
+  },
+  "homepage": "https://github.com/zz0089/dsh-go-purge#readme",
+  "bugs": {
+    "url": "https://github.com/zz0089/dsh-go-purge/issues"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "compatibility": {
+      "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0",
+      "profiles": [
+        "dsh-go"
+      ],
+      "dshReleases": {
+        "0.3.0-rc.2": "compatible"
+      }
+    }
+  },
+  "dshGo": {
+    "v": 1,
+    "title": {
+      "zh": "IronPurge 开关",
+      "en": "IronPurge Switch"
+    },
+    "icon": "power",
+    "contributes": {
+      "composer.strip": [
+        {
+          "id": "iron-purge-status",
+          "icon": "power"
+        }
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=22.19",
+    "dsh": ">=0.2.1-rc.2 <0.3.0-0 || >=0.3.0-alpha.1 <0.4.0-0"
+  },
+  "dshTarget": "DSH Go 2.1.x / bundled DSH 0.3.0-rc.2 (runtime-only hooks + native instant switch)",
+  "contributors": [
+    "小杨 / YuJunZhiXue (original dsh-purge-iron author)",
+    {
+      "name": "luowang-ui",
+      "url": "https://github.com/luowang-ui"
+    },
+    {
+      "name": "heigit",
+      "url": "https://github.com/heigit"
+    },
+    {
+      "name": "OGHong",
+      "url": "https://github.com/OGHong"
+    },
+    {
+      "name": "loLollipop",
+      "url": "https://github.com/loLollipop"
+    },
+    {
+      "name": "youki258",
+      "url": "https://github.com/youki258"
+    },
+    {
+      "name": "SimonQvQ",
+      "url": "https://github.com/SimonQvQ"
+    }
+  ],
+  "author": {
+    "name": "zz0089",
+    "url": "https://github.com/zz0089"
+  },
+  "dependencies": {
+    "yaml": "2.9.1"
+  },
+  "bundledDependencies": [
+    "yaml"
+  ],
+  "scripts": {
+    "test:go": "node --test test/dsh-go-switch.test.mjs",
+    "check:go": "node scripts/check-dsh-go.mjs"
+  }
+}
