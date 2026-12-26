@@ -76,6 +76,16 @@ DSH Go 版**只挂载主插件**：`cordis.patch.yml` 只插入 `dsh-purge-iron`
 
 在 Node.js 24.22.3 上已通过：独立单元/集成测试 4/4（包含新版技能库 v2 注入与关闭直通）、离线包检查 57 项（其中确认 53/53 项技能可加载，逆向/破解/渗透三种模式都能产生激活块）、打包后解包复测。目标运行时为 DSH Go 2.1.x 内置 DSH 0.3.0-rc.2；本仓库没有在真机 App 界面上代点，首次安装后的实际观感以 App 展示为准。
 
+## 从源码验证
+
+GitHub Release 附件中的 TGZ 已内置 `yaml@2.9.1`，安装插件时不需要联网拉依赖。如果要从源码复跑测试，需要 Node.js 22.19 或更高版本：
+
+```sh
+npm install
+npm run check:go
+npm run test:go
+```
+
 ## 许可与署名
 
 MIT。基于小杨 / YuJunZhiXue 等上游贡献者的 `dsh-purge-iron` 二改版；原许可证与贡献者见 [LICENSE](LICENSE)、[NOTICE.md](NOTICE.md)、[CONTRIBUTORS.md](CONTRIBUTORS.md)。

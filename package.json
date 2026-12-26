@@ -39,11 +39,11 @@
   ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/zz0089/dsh-go-purge.git"
+    "url": "git+https://github.com/zz0089/dsh-purge-iron-go.git"
   },
-  "homepage": "https://github.com/zz0089/dsh-go-purge#readme",
+  "homepage": "https://github.com/zz0089/dsh-purge-iron-go#readme",
   "bugs": {
-    "url": "https://github.com/zz0089/dsh-go-purge/issues"
+    "url": "https://github.com/zz0089/dsh-purge-iron-go/issues"
   },
   "dsh": {
     "bundle": {
@@ -108,8 +108,8 @@
     }
   ],
   "author": {
-    "name": "zz0089",
-    "url": "https://github.com/zz0089"
+    "name": "kingcharleslzy-ai",
+    "url": "https://github.com/kingcharleslzy-ai"
   },
   "dependencies": {
     "yaml": "2.9.1"
